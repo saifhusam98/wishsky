@@ -1,0 +1,38 @@
+name: Validate locale packs
+
+on:
+  pull_request:
+    paths:
+      - 'locales/**'
+      - 'scripts/**'
+      - '.github/workflows/validate-locales.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out proposed changes
+        uses: actions/checkout@v5
+        with:
+          path: changes
+          persist-credentials: false
+      - name: Check out trusted base
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.base.sha || github.sha }}
+          path: trusted
+          persist-credentials: false
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Keep the canonical English source unchanged
+        run: cmp --silent trusted/locales/en.json changes/locales/en.json
+      - name: Validate proposed locale packs with trusted checks
+        env:
+          WISHSKY_LOCALE_DIR: ${{ github.workspace }}/changes/locales
+        run: node trusted/scripts/validate-locales.mjs
