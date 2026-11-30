@@ -70,7 +70,7 @@
   "addLockButton": "添加一把锁",
   "lockListTitle": "心桥上的承诺",
   "emptyBridge": "你的心桥正等待第一个承诺。",
-  "lockHint": "你的承诺锁只保存在此设备上，绝不会分享。",
+  "lockHint": "承诺锁保存在此设备上，除非你分享包含它们的链接。",
   "removeLockLabel": "移除这把锁",
   "toastLockAdded": "承诺已添加到心桥。",
   "toastLockRemoved": "承诺已从心桥移除。",

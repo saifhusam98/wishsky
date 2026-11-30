@@ -70,7 +70,7 @@
   "addLockButton": "Add a lock",
   "lockListTitle": "Promises on your bridge",
   "emptyBridge": "Your bridge is waiting for its first promise.",
-  "lockHint": "Your locks stay on this device and are never shared.",
+  "lockHint": "Locks stay on this device unless you share a link containing them.",
   "removeLockLabel": "Remove lock",
   "toastLockAdded": "Promise added to your bridge.",
   "toastLockRemoved": "Promise removed from your bridge.",

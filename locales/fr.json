@@ -70,7 +70,7 @@
   "addLockButton": "Ajouter un cadenas",
   "lockListTitle": "Promesses sur votre passerelle",
   "emptyBridge": "Votre passerelle attend sa première promesse.",
-  "lockHint": "Vos cadenas restent sur cet appareil et ne sont jamais partagés.",
+  "lockHint": "Vos cadenas restent sur cet appareil, sauf si vous partagez un lien qui les contient.",
   "removeLockLabel": "Retirer le cadenas",
   "toastLockAdded": "Promesse ajoutée à votre passerelle.",
   "toastLockRemoved": "Promesse retirée de votre passerelle.",

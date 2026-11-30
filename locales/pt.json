@@ -70,7 +70,7 @@
   "addLockButton": "Adicionar um cadeado",
   "lockListTitle": "Promessas na sua ponte",
   "emptyBridge": "A sua ponte aguarda a primeira promessa.",
-  "lockHint": "Os seus cadeados ficam neste dispositivo e nunca são partilhados.",
+  "lockHint": "Os seus cadeados ficam neste dispositivo, a menos que partilhe uma ligação que os inclua.",
   "removeLockLabel": "Remover cadeado",
   "toastLockAdded": "Promessa adicionada à sua ponte.",
   "toastLockRemoved": "Promessa removida da sua ponte.",

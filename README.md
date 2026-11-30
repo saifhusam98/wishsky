@@ -2,7 +2,7 @@
 
 **A little place for wishes, in your language.** Write down what you hope for, watch each wish become a glowing star, and leave a promise on a starlit Love Bridge.
 
-**Live demo:** GitHub Pages is not enabled for this repository yet. The owner can enable it in [Settings → Pages](https://github.com/saifhusam98/wishsky/settings/pages).
+[**Open أمنيتي →**](https://saifhusam98.github.io/wishsky/)
 
 > أمنيتي (Amaniyati, “my wish”) is private by default. No account, tracking, or backend: wishes and locks stay in your browser unless you choose to share a link.
 
@@ -13,7 +13,7 @@ Wishsky is the repository and English brand; **أمنيتي** is its Arabic name
 ## Features
 
 - 🌌 **Wish sky** — turn wishes into glowing, movable stars and shape a constellation.
-- 🔒 **Love Bridge** — place colorful locks on a starlit bridge for promises you want to keep close.
+- 🔒 **Love Bridge** — explore a spacious starlit bridge, place colorful locks, and select them to revisit your promises.
 - 🌈 **Personal sky** — choose Midnight, Aurora, or Rose; search wishes; get a writing prompt.
 - 🌍 **Ten starting languages** — switch languages from the app; community members can propose more.
 - 🔗 **Share by choice** — a share link carries an encoded copy of the wishes and locks you selected.
@@ -23,7 +23,7 @@ Wishsky is the repository and English brand; **أمنيتي** is its Arabic name
 
 ## Try it
 
-Once Pages is enabled, visit `https://saifhusam98.github.io/wishsky/`, choose a language, and add a wish or a lock. Until then, run the app locally using the instructions below.
+Visit [أمنيتي](https://saifhusam98.github.io/wishsky/), choose a language, and add a wish or a lock. Select a lock on the bridge or in the list to read its promise.
 
 ## Run locally
 

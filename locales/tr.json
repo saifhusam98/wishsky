@@ -70,7 +70,7 @@
   "addLockButton": "Kilit ekle",
   "lockListTitle": "Köpründeki sözler",
   "emptyBridge": "Köprün ilk sözünü bekliyor.",
-  "lockHint": "Kilitlerin bu cihazda kalır ve asla paylaşılmaz.",
+  "lockHint": "Kilitlerin, onları içeren bir bağlantı paylaşmadığın sürece bu cihazda kalır.",
   "removeLockLabel": "Kilidi kaldır",
   "toastLockAdded": "Köprüne bir söz eklendi.",
   "toastLockRemoved": "Köpründen bir söz kaldırıldı.",

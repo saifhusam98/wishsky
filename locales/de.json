@@ -70,7 +70,7 @@
   "addLockButton": "Schloss hinzufügen",
   "lockListTitle": "Versprechen auf deiner Brücke",
   "emptyBridge": "Deine Brücke wartet auf ihr erstes Versprechen.",
-  "lockHint": "Deine Schlösser bleiben auf diesem Gerät und werden niemals geteilt.",
+  "lockHint": "Deine Schlösser bleiben auf diesem Gerät, sofern du keinen Link mit ihnen teilst.",
   "removeLockLabel": "Schloss entfernen",
   "toastLockAdded": "Versprechen zur Brücke hinzugefügt.",
   "toastLockRemoved": "Versprechen von der Brücke entfernt.",

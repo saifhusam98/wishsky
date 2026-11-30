@@ -70,7 +70,7 @@
   "addLockButton": "Añadir un candado",
   "lockListTitle": "Promesas en tu puente",
   "emptyBridge": "Tu puente espera su primera promesa.",
-  "lockHint": "Tus candados se quedan en este dispositivo y nunca se comparten.",
+  "lockHint": "Tus candados permanecen en este dispositivo, salvo que compartas un enlace que los incluya.",
   "removeLockLabel": "Quitar candado",
   "toastLockAdded": "Promesa añadida a tu puente.",
   "toastLockRemoved": "Promesa eliminada de tu puente.",

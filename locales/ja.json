@@ -70,7 +70,7 @@
   "addLockButton": "鍵を追加",
   "lockListTitle": "橋にかけた約束",
   "emptyBridge": "橋は最初の約束を待っています。",
-  "lockHint": "鍵はこの端末に保存され、共有されることはありません。",
+  "lockHint": "鍵は端末に保存されます。鍵を含むリンクを共有すると、相手も見ることができます。",
   "removeLockLabel": "鍵を取り除く",
   "toastLockAdded": "約束を橋に追加しました。",
   "toastLockRemoved": "約束を橋から取り除きました。",
