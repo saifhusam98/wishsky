@@ -1,0 +1,15 @@
+{
+  "name": "wishsky",
+  "private": true,
+  "scripts": {
+    "vendor:three": "node scripts/vendor-three.mjs",
+    "check:locales": "node scripts/validate-locales.mjs",
+    "test:universe": "node --test tests/universe.test.mjs"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "playwright-core": "1.56.1"
+  }
+}

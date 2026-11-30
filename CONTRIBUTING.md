@@ -28,4 +28,4 @@ Run the app with `python3 -m http.server 8000`, then open `http://localhost:8000
 node scripts/validate-locales.mjs
 ```
 
-Keep the app dependency-free and usable with keyboard, touch, and reduced-motion preferences.
+Keep the app usable with keyboard, touch, and reduced-motion preferences. Three.js is pinned and vendored locally; after changing its version, run `npm ci` and `npm run vendor:three`. Run `npm run test:universe` with Chrome installed (set `CHROME_PATH` if needed).

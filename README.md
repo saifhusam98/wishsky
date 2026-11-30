@@ -1,6 +1,6 @@
 # أمنيتي · Wishsky ✨
 
-**A little place for wishes, in your language.** Write down what you hope for, watch each wish become a glowing star, and leave a promise on a starlit Love Bridge.
+**A little universe for wishes, in your language.** Give your hopes a celestial form, explore galaxies, and leave a promise on a starlit Love Bridge.
 
 [**Open أمنيتي →**](https://saifhusam98.github.io/wishsky/)
 
@@ -12,28 +12,30 @@ Wishsky is the repository and English brand; **أمنيتي** is its Arabic name
 
 ## Features
 
-- 🌌 **Wish sky** — turn wishes into glowing, movable stars and shape a constellation.
+- 🌌 **Wish sky and 3D universe** — turn wishes into stars, moons, suns, planets, ringed planets, or ice planets. Explore three galaxies in Three.js, orbit and zoom with touch or mouse, and select wishes in the scene or list.
 - 🔒 **Love Bridge** — explore a spacious starlit bridge, place colorful locks, and select them to revisit your promises.
 - 🌈 **Personal sky** — choose Midnight, Aurora, or Rose; search wishes; get a writing prompt.
 - 🌍 **Ten starting languages** — switch languages from the app; community members can propose more.
-- 🔗 **Share by choice** — a share link carries an encoded copy of the wishes and locks you selected.
+- 🔗 **Share by choice** — a share link carries an encoded copy of all current wishes and locks.
 - 💾 **Private by default** — saved locally; nothing is sent to a server.
 - 🖼️ **Keep a little piece** — download the star map as a PNG.
-- 📱 **Accessible and lightweight** — responsive, keyboard-friendly, honors reduced-motion settings, and has no dependencies.
+- 📱 **Accessible and lightweight** — responsive, keyboard-friendly wish lists and controls, and reduced-motion support. If WebGL is unavailable, the sky and wish lists remain usable.
 
 ## Try it
 
-Visit [أمنيتي](https://saifhusam98.github.io/wishsky/), choose a language, and add a wish or a lock. Select a lock on the bridge or in the list to read its promise.
+Visit [أمنيتي](https://saifhusam98.github.io/wishsky/), choose a language, and add a wish or a lock. Choose a wish's shape and galaxy before adding it. Open **Universe** to explore that galaxy; drag to orbit, use the wheel or pinch to zoom, and select a wish to focus on it. Select a lock on the bridge or in the list to read its promise.
 
 ## Run locally
 
-No build step, package manager, or API key needed. Open `index.html` in a browser, or serve this folder with any static file server:
+The app includes a pinned, locally hosted copy of Three.js; no build step, external CDN, or API key is needed. Serve this folder with a static file server (opening `index.html` directly does not load modules and locale files reliably):
 
 ```bash
 python3 -m http.server 8000
 ```
 
 Then visit [http://localhost:8000](http://localhost:8000).
+
+For development, run `npm ci` to install the pinned packages. `npm run check:locales` validates translations; `npm run test:universe` runs browser tests with Google Chrome at `/usr/bin/google-chrome`, or set `CHROME_PATH` to its executable. Run `npm run vendor:three` after updating Three.js to refresh the locally served files and license.
 
 ## Privacy, sharing, and the Love Bridge
 
@@ -55,7 +57,7 @@ The current app has no payments. If the community grows, sustainable options inc
 
 ## Built with
 
-Just HTML, CSS, and vanilla JavaScript — because a small, hopeful idea should be easy to remix.
+HTML, CSS, JavaScript, and [Three.js](https://threejs.org/) (MIT license; see `vendor/three/LICENSE`).
 
 ## Contributing
 

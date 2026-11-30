@@ -10,6 +10,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Wishsky">
   <title>Wishsky — a little sky for what you hope for</title>
+  <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js"}}</script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%E2%9C%A8%3C/text%3E%3C/svg%3E">
   <style>
     :root {
@@ -25,7 +26,8 @@
       margin: 0;
       min-width: 320px;
       min-height: 100vh;
-      overflow: hidden;
+      overflow-x: hidden;
+      overflow-y: auto;
       background: #090d1b;
       color: var(--ink);
       font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -111,8 +113,8 @@
       grid-template-columns: minmax(0, 1fr) 370px;
       gap: clamp(24px, 5vw, 82px);
       width: min(1320px, 100%);
-      height: 100vh;
-      min-height: 620px;
+      height: auto;
+      min-height: max(100vh, 620px);
       margin: auto;
       padding: 86px clamp(28px, 5vw, 68px) 48px;
       align-items: center;
@@ -140,6 +142,10 @@
     .panel-tab { flex: 1; min-height: 36px; border: 0; border-radius: 8px; background: transparent; color: #9ba4ba; cursor: pointer; font-size: 11px; font-weight: 650; transition: background .2s, color .2s; }
     .panel-tab[aria-selected="true"] { background: rgba(255,255,255,.09); color: var(--ink); box-shadow: inset 0 1px rgba(255,255,255,.06); }
     .panel-tab:hover { color: var(--ink); }
+    .cosmic-picker { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin: 0 0 14px; }
+    .cosmic-field { display: grid; gap: 6px; color: #aeb8ce; font-size: 11px; }
+    .cosmic-select { width: 100%; min-width: 0; min-height: 38px; padding: 0 10px; border: 1px solid var(--line); border-radius: 9px; background: #10172b; color: var(--ink); font: inherit; }
+    .cosmic-select:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
     [hidden] { display: none !important; }
     .panel-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
     .panel h2 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 23px; font-weight: 400; }
@@ -236,11 +242,24 @@
     .share-button:disabled { opacity: .42; cursor: not-allowed; }
     .share-button svg, .add-button svg { width: 16px; height: 16px; }
     .bridge-intro { margin: -7px 0 17px; color: #aeb7ca; font-size: 12px; line-height: 1.65; }
-    body.bridge-open { overflow-y: auto; }
-    .layout.bridge-active { display: block; height: auto; min-height: 100vh; padding-bottom: 90px; }
-    .bridge-active .intro { display: none; }
-    .bridge-active .panel { max-width: 1184px; margin: 0 auto; }
-    .bridge-active .footer { position: static; margin-top: 30px; text-align: center; }
+    body.expanded-open { overflow-y: auto; }
+    .layout.bridge-active, .layout.universe-active { display: block; height: auto; min-height: 100vh; padding-bottom: 90px; }
+    .bridge-active .intro, .universe-active .intro { display: none; }
+    .bridge-active .panel, .universe-active .panel { max-width: 1184px; margin: 0 auto; }
+    .bridge-active .footer, .universe-active .footer { position: static; margin-top: 30px; text-align: center; }
+    #universe-view:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(230px, 280px); gap: 20px; align-items: start; }
+    .universe-stage { min-width: 0; }
+    .universe-canvas { position: relative; height: clamp(370px, 45vw, 560px); overflow: hidden; border: 1px solid rgba(202,211,255,.16); border-radius: 20px; background: radial-gradient(ellipse at center, #342859, #080c20 75%); }
+    .universe-canvas canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+    .universe-canvas canvas:active { cursor: grabbing; }
+    .universe-caption { position: absolute; z-index: 1; top: 16px; inset-inline-start: 16px; max-width: calc(100% - 32px); padding: 7px 12px; border: 1px solid rgba(255,255,255,.12); border-radius: 999px; background: rgba(8,12,30,.7); color: #e7ddff; font-size: 11px; pointer-events: none; }
+    .universe-sidebar { padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: rgba(5, 10, 23, .42); }
+    .universe-description { margin: 0 0 17px; color: #aeb8ce; font-size: 12px; line-height: 1.7; }
+    .universe-list { display: grid; gap: 7px; max-height: 270px; margin-top: 15px; overflow-y: auto; }
+    .universe-wish { width: 100%; padding: 10px; border: 1px solid transparent; border-radius: 10px; background: rgba(255,255,255,.04); color: #eee8ff; text-align: start; overflow-wrap: anywhere; cursor: pointer; }
+    .universe-wish[aria-pressed="true"] { border-color: rgba(244,199,120,.55); background: rgba(244,199,120,.1); }
+    .universe-message { margin-top: 14px; min-height: 58px; padding: 13px 15px; border: 1px solid rgba(244,199,120,.2); border-radius: 12px; color: #f3e5d4; background: rgba(244,199,120,.06); overflow-wrap: anywhere; }
+    .universe-error { padding: 18px; color: #f8d3c4; line-height: 1.6; }
     #bridge-view:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 300px); gap: 24px; align-items: start; }
     .bridge-stage { min-width: 0; }
     .bridge-sidebar { min-width: 0; padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: rgba(5, 10, 23, .42); }
@@ -308,8 +327,10 @@
       .privacy-note { margin-top: 19px; }
       .panel { max-width: 540px; margin: 0 auto; }
       .footer { right: 0; bottom: 18px; width: 100%; text-align: center; }
-      .bridge-active .panel { max-width: 100%; }
+      .bridge-active .panel, .universe-active .panel { max-width: 100%; }
       #bridge-view:not([hidden]) { grid-template-columns: 1fr; gap: 16px; }
+      #universe-view:not([hidden]) { grid-template-columns: 1fr; gap: 16px; }
+      .universe-canvas { height: clamp(340px, 85vw, 480px); }
       .bridge-art { height: clamp(270px, 60vw, 400px); }
       .bridge-sidebar .lock-list { max-height: 180px; }
     }
@@ -368,6 +389,7 @@
     <section class="panel" aria-labelledby="panel-title">
       <div class="panel-tabs" role="tablist" aria-label="Wish experiences">
         <button id="sky-tab" class="panel-tab" type="button" role="tab" aria-selected="true" aria-controls="sky-view" data-i18n="tabSky">Wish sky</button>
+        <button id="universe-tab" class="panel-tab" type="button" role="tab" aria-selected="false" aria-controls="universe-view" data-i18n="tabUniverse">Universe</button>
         <button id="bridge-tab" class="panel-tab" type="button" role="tab" aria-selected="false" aria-controls="bridge-view" data-i18n="tabBridge">Love bridge</button>
       </div>
       <div class="panel-top">
@@ -378,6 +400,25 @@
       <form id="wish-form">
         <label class="sr-only" for="wish-input">Write a wish</label>
         <textarea id="wish-input" class="wish-input" maxlength="120" data-i18n-placeholder="wishPlaceholder" placeholder="What are you wishing for?" required></textarea>
+        <div class="cosmic-picker">
+          <label class="cosmic-field" for="wish-kind"><span data-i18n="wishKind">Wish shape</span>
+            <select id="wish-kind" class="cosmic-select">
+              <option value="star" data-i18n="kindStar">Star</option>
+              <option value="moon" data-i18n="kindMoon">Moon</option>
+              <option value="sun" data-i18n="kindSun">Sun</option>
+              <option value="planet" data-i18n="kindPlanet">Planet</option>
+              <option value="ringed" data-i18n="kindRinged">Ringed planet</option>
+              <option value="ice" data-i18n="kindIce">Ice planet</option>
+            </select>
+          </label>
+          <label class="cosmic-field" for="wish-galaxy"><span data-i18n="galaxyLabel">Galaxy</span>
+            <select id="wish-galaxy" class="cosmic-select">
+              <option value="aurora" data-i18n="galaxyAurora">Aurora</option>
+              <option value="ocean" data-i18n="galaxyOcean">Ocean of stars</option>
+              <option value="rose" data-i18n="galaxyRose">Rose nebula</option>
+            </select>
+          </label>
+        </div>
         <div class="input-meta">
           <button id="prompt-button" class="prompt-button" type="button" data-i18n="promptButton">✧ Give me a prompt</button>
           <span id="character-count" class="character-count">0/120</span>
@@ -457,6 +498,27 @@
         <div class="sky-hint"><span aria-hidden="true">♡</span> <span data-i18n="lockHint">A little symbol, not a public wall. Share only what feels right.</span></div>
         </div>
       </section>
+      <section id="universe-view" role="tabpanel" aria-labelledby="universe-tab" hidden>
+        <div class="universe-stage">
+          <div id="universe-canvas" class="universe-canvas">
+            <span class="universe-caption" data-i18n="universeHint">Drag to orbit · scroll or pinch to zoom</span>
+            <div id="universe-error" class="universe-error" role="status" hidden></div>
+          </div>
+          <div id="universe-message" class="universe-message" aria-live="polite"></div>
+        </div>
+        <div class="universe-sidebar">
+          <p class="universe-description" data-i18n="universeDescription">A little universe made of your wishes. Choose a galaxy and explore.</p>
+          <label class="cosmic-field" for="universe-galaxy"><span data-i18n="galaxyLabel">Galaxy</span>
+            <select id="universe-galaxy" class="cosmic-select">
+              <option value="aurora" data-i18n="galaxyAurora">Aurora</option>
+              <option value="ocean" data-i18n="galaxyOcean">Ocean of stars</option>
+              <option value="rose" data-i18n="galaxyRose">Rose nebula</option>
+            </select>
+          </label>
+          <div id="universe-list" class="universe-list"></div>
+          <button id="universe-add" class="add-button" type="button" style="margin-top: 16px"><span aria-hidden="true">✦</span><span data-i18n="addWish">Add to my sky</span></button>
+        </div>
+      </section>
       <div class="actions">
         <button id="share-button" class="share-button" type="button" disabled><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="15" cy="4" r="2.2" stroke="currentColor" stroke-width="1.4"/><circle cx="5" cy="10" r="2.2" stroke="currentColor" stroke-width="1.4"/><circle cx="15" cy="16" r="2.2" stroke="currentColor" stroke-width="1.4"/><path d="m7 9 5.8-3.8M7 11l5.8 3.8" stroke="currentColor" stroke-width="1.4"/></svg> <span data-i18n="shareButton">Share my sky</span></button>
         <button id="download-button" class="share-button" type="button"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3v9m0 0 3.5-3.5M10 12 6.5 8.5M4 14v2h12v-2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> <span data-i18n="downloadButton">Save as image</span></button>
@@ -493,6 +555,14 @@
       const panelTitle = document.querySelector('#panel-title');
       const skyView = document.querySelector('#sky-view');
       const bridgeView = document.querySelector('#bridge-view');
+      const universeView = document.querySelector('#universe-view');
+      const universeContainer = document.querySelector('#universe-canvas');
+      const universeError = document.querySelector('#universe-error');
+      const universeMessage = document.querySelector('#universe-message');
+      const universeList = document.querySelector('#universe-list');
+      const universeGalaxy = document.querySelector('#universe-galaxy');
+      const wishGalaxy = document.querySelector('#wish-galaxy');
+      const wishKind = document.querySelector('#wish-kind');
       const saveStatus = document.querySelector('.save-status');
       const saveLabel = document.querySelector('#save-label');
       const characterCount = document.querySelector('#character-count');
@@ -514,6 +584,9 @@
       let saveStatusKey = 'saveSaved';
       let selectedWishId = null;
       let selectedLockId = null;
+      let universe = null;
+      let universePromise = null;
+      let universeUnavailable = false;
       let dragging = null;
       let shootingStar = null;
       let backgroundStars = [];
@@ -575,6 +648,7 @@
         applyTranslations();
         renderList();
         renderLocks();
+        if (universeUnavailable) universeError.textContent = t('universeFailed');
         if (persist) {
           try { localStorage.setItem(LANGUAGE_STORAGE_KEY, locale); }
           catch { showToast(t('toastStorageFailed')); }
@@ -690,7 +764,9 @@
       function isValidWish(wish) {
         return wish && typeof wish.id === 'string' && typeof wish.text === 'string' && wish.text.length > 0 && wish.text.length <= 120 &&
           typeof wish.x === 'number' && wish.x >= 0 && wish.x <= 1 &&
-          typeof wish.y === 'number' && wish.y >= 0 && wish.y <= 1 && palette.includes(wish.color);
+          typeof wish.y === 'number' && wish.y >= 0 && wish.y <= 1 && palette.includes(wish.color) &&
+          (wish.kind === undefined || ['star', 'moon', 'sun', 'planet', 'ringed', 'ice'].includes(wish.kind)) &&
+          (wish.galaxy === undefined || ['aurora', 'ocean', 'rose'].includes(wish.galaxy));
       }
 
       function isValidLock(lock) {
@@ -798,13 +874,14 @@
         for (let i = 0; i < points.length; i++) {
           const star = points[i];
           const pulse = reducedMotion ? 1 : 1 + Math.sin(time / 700 + i * 1.7) * .12;
-          const radius = 3.6 * pulse;
-          const glow = ctx.createRadialGradient(star.px, star.py, 0, star.px, star.py, 24 * pulse);
+          const kind = star.kind || 'star';
+          const radius = (kind === 'star' ? 3.6 : kind === 'sun' ? 7 : 6) * pulse;
+          const glow = ctx.createRadialGradient(star.px, star.py, 0, star.px, star.py, 28 * pulse);
           glow.addColorStop(0, `${star.color}88`);
           glow.addColorStop(1, `${star.color}00`);
           ctx.fillStyle = glow;
           ctx.beginPath();
-          ctx.arc(star.px, star.py, 24 * pulse, 0, Math.PI * 2);
+          ctx.arc(star.px, star.py, 28 * pulse, 0, Math.PI * 2);
           ctx.fill();
           if (star.id === selectedWishId) {
             ctx.beginPath();
@@ -820,12 +897,26 @@
           ctx.shadowBlur = 16;
           ctx.fill();
           ctx.shadowBlur = 0;
+          if (kind === 'ringed' || kind === 'ice') {
+            ctx.beginPath();
+            ctx.ellipse(star.px, star.py, radius * 1.75, radius * .55, -.3, 0, Math.PI * 2);
+            ctx.strokeStyle = star.color;
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+          } else if (kind === 'moon') {
+            ctx.beginPath();
+            ctx.arc(star.px - radius * .25, star.py - radius * .15, radius * .2, 0, Math.PI * 2);
+            ctx.arc(star.px + radius * .28, star.py + radius * .25, radius * .15, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(25, 30, 55, .45)';
+            ctx.fill();
+          }
         }
         requestAnimationFrame(draw);
       }
 
       function renderList() {
         updatePanel();
+        renderUniverse();
         list.replaceChildren();
         if (!wishes.length) {
           const empty = document.createElement('div');
@@ -888,25 +979,95 @@
 
       function updatePanel() {
         const inBridge = activeView === 'bridge';
-        const amount = inBridge ? locks.length : wishes.length;
+        const inUniverse = activeView === 'universe';
+        const amount = inBridge ? locks.length : inUniverse
+          ? wishes.filter(wish => (wish.galaxy || 'aurora') === universeGalaxy.value).length
+          : wishes.length;
         count.textContent = new Intl.NumberFormat(activeLocale).format(amount);
         label.textContent = t(inBridge
           ? (amount === 1 ? 'countLock' : 'countLocks')
-          : (amount === 1 ? 'countStar' : 'countStars'));
-        panelTitle.textContent = t(inBridge ? 'bridgeTitle' : 'skyTitle');
+          : (amount === 1 ? 'countWish' : 'countWishes'));
+        panelTitle.textContent = t(inBridge ? 'bridgeTitle' : inUniverse ? 'tabUniverse' : 'skyTitle');
         shareButton.disabled = wishes.length === 0 && locks.length === 0;
       }
 
       function switchView(view) {
-        activeView = view === 'bridge' ? 'bridge' : 'sky';
+        activeView = ['sky', 'bridge', 'universe'].includes(view) ? view : 'sky';
         const inBridge = activeView === 'bridge';
-        document.body.classList.toggle('bridge-open', inBridge);
+        const inUniverse = activeView === 'universe';
+        document.body.classList.toggle('expanded-open', inBridge || inUniverse);
         document.querySelector('.layout').classList.toggle('bridge-active', inBridge);
-        skyView.hidden = inBridge;
+        document.querySelector('.layout').classList.toggle('universe-active', inUniverse);
+        skyView.hidden = inBridge || inUniverse;
         bridgeView.hidden = !inBridge;
-        document.querySelector('#sky-tab').setAttribute('aria-selected', String(!inBridge));
+        universeView.hidden = !inUniverse;
+        document.querySelector('#sky-tab').setAttribute('aria-selected', String(!inBridge && !inUniverse));
         document.querySelector('#bridge-tab').setAttribute('aria-selected', String(inBridge));
+        document.querySelector('#universe-tab').setAttribute('aria-selected', String(inUniverse));
+        universe?.setActive(inUniverse);
+        if (inUniverse) { renderUniverse(); openUniverse(); }
         updatePanel();
+      }
+
+      function updateUniverseSelection() {
+        const selected = wishes.find(wish => wish.id === selectedWishId && (wish.galaxy || 'aurora') === universeGalaxy.value);
+        universeMessage.textContent = selected ? selected.text : t('universeDescription');
+        universeList.querySelectorAll('.universe-wish').forEach(button => {
+          button.setAttribute('aria-pressed', String(button.dataset.wishId === selected?.id));
+        });
+      }
+
+      function selectUniverseWish(id) {
+        selectedWishId = id;
+        renderList();
+        universe?.focusWish(id);
+      }
+
+      function renderUniverse() {
+        const visibleWishes = wishes.filter(wish => (wish.galaxy || 'aurora') === universeGalaxy.value);
+        universeList.replaceChildren();
+        if (!visibleWishes.length) {
+          const empty = document.createElement('p');
+          empty.className = 'empty-state';
+          empty.textContent = t('universeEmpty');
+          universeList.append(empty);
+        } else {
+          visibleWishes.forEach(wish => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'universe-wish';
+            button.dataset.wishId = wish.id;
+            button.textContent = wish.text;
+            button.addEventListener('click', () => selectUniverseWish(wish.id));
+            universeList.append(button);
+          });
+        }
+        universe?.setGalaxy(universeGalaxy.value);
+        universe?.setWishes(wishes, selectedWishId);
+        updateUniverseSelection();
+      }
+
+      function openUniverse() {
+        if (universe || universePromise || universeUnavailable) return;
+        universePromise = import('./universe.js').then(({ createUniverse }) => {
+          universe = createUniverse(universeContainer, {
+            reducedMotion,
+            onSelect: selectUniverseWish,
+            onError: () => {
+              universeUnavailable = true;
+              universeError.hidden = false;
+              universeError.textContent = t('universeFailed');
+              universe?.setActive(false);
+            }
+          });
+          renderUniverse();
+          universe.setActive(activeView === 'universe');
+        }).catch(error => {
+          console.error('Could not start the 3D universe:', error);
+          universeUnavailable = true;
+          universeError.hidden = false;
+          universeError.textContent = t('universeFailed');
+        }).finally(() => { universePromise = null; });
       }
 
       function selectLock(id) {
@@ -1003,11 +1164,28 @@
       document.querySelector('#theme-button').addEventListener('click', () => setTheme(activeTheme + 1, true));
       document.querySelector('#sky-tab').addEventListener('click', () => switchView('sky'));
       document.querySelector('#bridge-tab').addEventListener('click', () => switchView('bridge'));
+      document.querySelector('#universe-tab').addEventListener('click', () => switchView('universe'));
+      document.querySelector('#universe-add').addEventListener('click', () => {
+        switchView('sky');
+        input.focus();
+      });
       document.querySelector('.panel-tabs').addEventListener('keydown', event => {
         if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
-        const nextView = activeView === 'sky' ? 'bridge' : 'sky';
+        event.preventDefault();
+        const views = ['sky', 'universe', 'bridge'];
+        const direction = (event.key === 'ArrowRight' ? 1 : -1) * (document.documentElement.dir === 'rtl' ? -1 : 1);
+        const nextView = views[(views.indexOf(activeView) + direction + views.length) % views.length];
         switchView(nextView);
         document.querySelector(`#${nextView}-tab`).focus();
+      });
+      wishGalaxy.addEventListener('change', () => {
+        universeGalaxy.value = wishGalaxy.value;
+        renderUniverse();
+      });
+      universeGalaxy.addEventListener('change', () => {
+        wishGalaxy.value = universeGalaxy.value;
+        renderUniverse();
+        updatePanel();
       });
 
       document.querySelector('#prompt-button').addEventListener('click', () => {
@@ -1069,6 +1247,8 @@
           id: window.crypto?.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`,
           text,
           color: selectedColor,
+          kind: wishKind.value,
+          galaxy: wishGalaxy.value,
           x: .12 + Math.random() * .76,
           y: .12 + Math.random() * .76
         };
@@ -1128,7 +1308,9 @@
         try {
           const link = document.createElement('a');
           link.download = `amaniti-${activeLocale}.png`;
-          link.href = canvas.toDataURL('image/png');
+          link.href = activeView === 'universe' && universe && !universeUnavailable
+            ? universe.snapshot()
+            : canvas.toDataURL('image/png');
           link.click();
           showToast(t('toastImageSaved'));
         } catch {
@@ -1179,6 +1361,7 @@
         if (!dragging || dragging.pointerId !== event.pointerId) return;
         if (dragging.moved) {
           saveWishes();
+          renderUniverse();
           showToast(t('toastMoved'));
         } else {
           showToast(dragging.wish.text);
