@@ -14,6 +14,10 @@ Most to-do lists ask what you need to do. Wishsky gives you a place for what you
 
 - 🌌 **A living canvas** — every wish becomes a softly glowing, clickable star.
 - 🎨 **Make it yours** — choose a color for every wish.
+- 🌈 **Set the mood** — switch between Midnight, Aurora, and Rose skies.
+- ✨ **Find your words** — get a gentle writing prompt when you need inspiration.
+- 🪄 **Shape your constellation** — drag stars around or rearrange the whole sky.
+- 🔎 **Find a wish** — search your constellation as it grows.
 - 💾 **Private by default** — wishes are saved locally in your browser; nothing is sent to a server.
 - 🔗 **Share your sky** — create a link that carries your constellation with it.
 - 🖼️ **Keep a little piece** — download your star map as a PNG.
@@ -40,8 +44,8 @@ Your wishes are stored in `localStorage` on your device. They are never uploaded
 ## Publish your own Wishsky
 
 1. Fork this repository.
-2. In your fork, open **Settings → Pages** and set the source to **GitHub Actions**.
-3. Push a change to the `main` branch. The included workflow will publish the site.
+2. As the repository owner, open **Settings → Pages** and set the source to **GitHub Actions**. This one-time setup is required before the workflow can deploy; GitHub's automatic token cannot create the Pages site itself.
+3. Push a change to the `main` branch, or run **Deploy Wishsky to GitHub Pages** from the Actions tab.
 4. Visit `https://YOUR-USERNAME.github.io/wishsky/`.
 
 ## Built with
