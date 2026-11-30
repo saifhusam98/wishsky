@@ -283,6 +283,14 @@
         const width = window.innerWidth;
         const height = window.innerHeight;
         ctx.clearRect(0, 0, width, height);
+        ctx.fillStyle = '#090d1b';
+        ctx.fillRect(0, 0, width, height);
+        const skyGradient = ctx.createRadialGradient(width * .5, height * .48, 0, width * .5, height * .48, Math.max(width, height) * .72);
+        skyGradient.addColorStop(0, '#17213d');
+        skyGradient.addColorStop(.58, '#0c1225');
+        skyGradient.addColorStop(1, '#080b17');
+        ctx.fillStyle = skyGradient;
+        ctx.fillRect(0, 0, width, height);
         for (const star of backgroundStars) {
           const twinkle = .72 + Math.sin(time / 1300 + star.phase) * .28;
           ctx.beginPath();
